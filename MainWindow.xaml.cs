@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using IOPath = System.IO.Path;
 
 namespace DesktopPets;
 
@@ -38,7 +39,7 @@ public partial class MainWindow : Window
 
     private static PetConfig LoadConfig()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "pet-config.json");
+        var path = IOPath.Combine(AppContext.BaseDirectory, "pet-config.json");
         var json = File.ReadAllText(path);
         return JsonSerializer.Deserialize<PetConfig>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
                ?? throw new InvalidDataException("pet-config.json 无法读取。");
@@ -273,9 +274,9 @@ internal sealed class PetActor
             body.Opacity = .88 + .12 * (frame % 2);
             return;
         }
-        var path = Path.Combine(AppContext.BaseDirectory, frames[frame % frames.Count]);
-        if (!File.Exists(path)) { image.Source = null; return; }
-        image.Source = new BitmapImage(new Uri(path, UriKind.Absolute));
+        var fullPath = IOPath.GetFullPath(IOPath.Combine(AppContext.BaseDirectory, frames[frame % frames.Count]));
+        if (!File.Exists(fullPath)) { image.Source = null; return; }
+        image.Source = new BitmapImage(new Uri(fullPath, UriKind.Absolute));
         body.Opacity = 0;
     }
 }
