@@ -1,0 +1,19 @@
+{
+  "PetWidth": 112,
+  "PetHeight": 148,
+  "WalkSpeed": 65,
+  "ChaseSpeed": 105,
+  "AnimationFps": 6,
+  "RelayIntervalSeconds": 8,
+  "EatDurationSeconds": 2,
+  "IdleChance": 0.08,
+  "SleepChance": 0.025,
+  "Lines": ["出发！", "接力继续～", "今天也要元气满满", "谢谢投喂！"],
+  "Pets": [
+    { "Name": "角色1", "Color": "#E76F51", "Animations": { "Walk": [], "Idle": [], "Sleep": [], "Drag": [], "Poop": [], "Chase": [], "Eat": [] } },
+    { "Name": "我（左二）", "Color": "#2A9D8F", "Animations": { "Walk": [], "Idle": [], "Sleep": [], "Drag": [], "Poop": [], "Chase": [], "Eat": [] } },
+    { "Name": "角色3", "Color": "#457B9D", "Animations": { "Walk": [], "Idle": [], "Sleep": [], "Drag": [], "Poop": [], "Chase": [], "Eat": [] } },
+    { "Name": "角色4", "Color": "#9B5DE5", "Animations": { "Walk": [], "Idle": [], "Sleep": [], "Drag": [], "Poop": [], "Chase": [], "Eat": [] } },
+    { "Name": "角色5", "Color": "#F4A261", "Animations": { "Walk": [], "Idle": [], "Sleep": [], "Drag": [], "Poop": [], "Chase": [], "Eat": [] } }
+  ]
+}
